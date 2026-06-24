@@ -241,7 +241,13 @@ useKeyboard("Escape", () => {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, hover: true, grayscaleCheck: true, default: "#5865f2" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#5865f2",
+    },
     mainText: { rgb: true, default: "#ffffff" },
     "accept-letter": { rgb: true, default: "#ffffff" },
     "accept-background": { rgb: true, hover: true, default: "#3fa466" },
@@ -282,20 +288,30 @@ onUnmounted(() => {
             class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 size-full rounded-full bg-gradient-radial from-black/50"
           ></div>
           <div class="relative z-10 text-5xl font-bold">
-            <Trophy v-if="status === 'success'" class="size-12 text-accept-letter" />
-            <Close v-else-if="status === 'error'" class="size-12 text-reject-letter" />
+            <Trophy
+              v-if="status === 'success'"
+              class="size-12 text-accept-letter"
+            />
+            <Close
+              v-else-if="status === 'error'"
+              class="size-12 text-reject-letter"
+            />
             <p v-else :class="theme.grayscale ? 'text-from' : 'text-mainText'">
               {{ hitAngles.length }}
             </p>
           </div>
         </div>
 
-        <div class="absolute w-full top-0 left-0 flex items-center justify-between px-8 pt-6">
+        <div
+          class="absolute w-full top-0 left-0 flex items-center justify-between px-8 pt-6"
+        >
           <div>
             <h1 class="text-lg font-bold">{{ title }}</h1>
             <p class="text-sm text-white/50">{{ description }}</p>
           </div>
-          <div :class="['text-xl font-bold', headerTimeClass]">{{ timeText }}</div>
+          <div :class="['text-xl font-bold', headerTimeClass]">{{
+            timeText
+          }}</div>
         </div>
 
         <div class="relative rotate-90">
@@ -336,7 +352,9 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <div class="flex flex-col gap-2 absolute bottom-4 left-1/2 -translate-x-1/2 h-[3.625rem]">
+        <div
+          class="flex flex-col gap-2 absolute bottom-4 left-1/2 -translate-x-1/2 h-[3.625rem]"
+        >
           <TransitionGroup name="fade">
             <div
               v-for="point in counterTail"
